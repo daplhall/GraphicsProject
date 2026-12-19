@@ -1,7 +1,7 @@
 #include "arena/arena.h"
 #include "arena_internal.h"
 #include "mem/mem.h"
-#include "shared/foundation.h"
+#include "fundamentals/container_of.h"
 #include <assert.h>
 
 #define T	    _Arena

@@ -5,7 +5,8 @@
 #include "arena/arena.h"
 #include "arena_internal.h"
 #include "mem/mem.h"
-#include "shared/foundation.h"
+#include "fundamentals/container_of.h"
+#include "fundamentals/minmax.h"
 #include <assert.h>
 #include <stdbool.h>
 #include <stddef.h>

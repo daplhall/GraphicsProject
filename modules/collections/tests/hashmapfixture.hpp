@@ -2,7 +2,7 @@
 #define GUARD_DICTIONARYFIXTURE_HPP
 
 #include "collections/hashmap.h"
-#include "mem/arena/arena.h"
+#include "arena/arena.h"
 #include <gtest/gtest.h>
 
 class Hashmap256B : public ::testing::Test

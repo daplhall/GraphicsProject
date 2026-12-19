@@ -20,10 +20,11 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
 
 enable_testing()
 
-add_subdirectory(modules/shared)
+add_subdirectory(modules/fundamentals)
 add_subdirectory(modules/mem)
 add_subdirectory(modules/arena)
-add_subdirectory(src)
+add_subdirectory(modules/collections)
+#add_subdirectory(src)
 
 add_subdirectory(spies)
-add_subdirectory(tests)
+#add_subdirectory(tests)

@@ -14,6 +14,11 @@
             "toolchainFile": "${sourceDir}/cmake/gnu.toolchain.cmake"
         },
         {
+            "name": "clang",
+            "hidden": true,
+            "toolchainFile": "${sourceDir}/cmake/clang.toolchain.cmake"
+        },
+        {
             "name": "debug",
             "hidden": true,
             "cacheVariables": {
@@ -38,7 +43,7 @@
             "name": "ci-linux-debug",
             "inherits": [
                 "ninja",
-                "gnu",
+                "clang",
                 "debug"
             ]
         },
@@ -46,7 +51,7 @@
             "name": "ci-linux-release",
             "inherits": [
                 "ninja",
-                "gnu",
+                "clang",
                 "release"
             ]
         },
@@ -54,7 +59,7 @@
             "name": "ci-linux-relwithdeb",
             "inherits": [
                 "ninja",
-                "gnu",
+                "clang",
                 "rel-debug"
             ]
         }

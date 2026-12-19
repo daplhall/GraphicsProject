@@ -1,5 +1,5 @@
 #include "arena/arena.h"
-#include "shared/intrusivelist.h"
+#include "fundamentals/intrusive_list.h"
 
 #define T _Arena
 

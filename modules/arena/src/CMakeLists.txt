@@ -15,7 +15,7 @@ target_include_directories(arena
 target_link_libraries(arena
 	PRIVATE
 	Memory::mem
-	Foundation::shared
+	Fundamentals::core
 	Options::compile
 	Options::link
 )
