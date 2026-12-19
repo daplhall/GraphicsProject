@@ -6,6 +6,7 @@ extern "C" {
 #endif
 
 #include "arena/arena.h"
+#include <stdint.h>
 
 #define Hashmap T
 typedef struct T T;
@@ -15,9 +16,9 @@ enum HashStatus {
 	HASH_FULL_MAP,
 };
 
-T *Hashmap_create (Arena *arena);
-enum HashStatus Hashmap_set(T *map, char *key, void *in);
-enum HashStatus Hashmap_get(T *map, char* key, void *out);
+T *Hashmap_create (Arena *arena, uint64_t length);
+enum HashStatus Hashmap_set(T *map, char const *key, void *in);
+void* Hashmap_get(T *map, char const* key);
 #ifdef __cplusplus
 }
 #endif

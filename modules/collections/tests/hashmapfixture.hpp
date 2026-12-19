@@ -1,7 +1,6 @@
 #ifndef GUARD_DICTIONARYFIXTURE_HPP
 #define GUARD_DICTIONARYFIXTURE_HPP
 
-#include "collections/hashmap.h"
 #include "arena/arena.h"
 #include <gtest/gtest.h>
 
