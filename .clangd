@@ -1,2 +1,3 @@
 CompileFlags:
   CompilationDatabase: .
+  Add: ["-isystem", "./external/googletest/googletest/include"]

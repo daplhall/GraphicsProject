@@ -1,12 +1,20 @@
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+SET(CMAKE_C_COMPILER "gcc")
+SET(CMAKE_CXX_COMPILER "g++")
+
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-    set(RASTER_CONFIG_FLAGS "-g3" "-O0")
+    set(RASTER_CONFIG_FLAGS "-g3" "-Og")
     set(RASTER_SANITIZER_FLAGS "-fsanitize=address" "-fsanitize=leak")
 endif()
 
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
-    set(RASTER_CONFIG_FLAGS "-O3")
+    set(RASTER_CONFIG_FLAGS "-O3" "-D_FORTIFY_SOURCE=2")
+endif()
+
+if(CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
+    set(RASTER_CONFIG_FLAGS "-O2")
+    set(RASTER_SANITIZER_FLAGS  "-fsanitize=address,undefined,leak")
 endif()
 
 set(RASTER_WARNINGS_FLAGS
@@ -24,7 +32,6 @@ set(RASTER_WARNINGS_FLAGS
     "-Wnested-externs"
     "-Wmissing-include-dirs"
     "-Wuninitialized"
-    #"-Wpadded"
 )
 
 set(RASTER_CFLAGS
@@ -35,6 +42,15 @@ set(RASTER_CFLAGS
 set(RASTER_LCFLAGS
     ${RASTER_SANITIZER_FLAGS}
 )
+
+option(ENABLE_LINTING_INCLUDES "Add extra include paths for linting" ON)
+
+if(ENABLE_LINTING_INCLUDES)
+    include_directories(
+        ${PROJECT_SOURCE_DIR}/external/googletest/googletest/include/
+    )
+endif()
+
 
 execute_process(
     COMMAND ${CMAKE_COMMAND} -E create_symlink
