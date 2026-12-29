@@ -47,7 +47,7 @@ Arena_create (size_t reserve, enum Arena_type type)
 		return NULL;
 	}
 
-	if ((list = ALLOC (sizeof (struct MemoryBlock) + reserve)) == NULL) {
+	if ((list = CALLOC (1,sizeof (struct MemoryBlock) + reserve)) == NULL) {
 		FREE (arena);
 		return NULL;
 	}
@@ -139,6 +139,7 @@ Arena_push (struct T *arena, size_t nbytes, size_t alignment)
 		return NULL;
 	};
 }
+
 
 static void
 static_clear (struct T *arena)
