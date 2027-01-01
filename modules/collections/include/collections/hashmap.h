@@ -14,11 +14,14 @@ typedef struct T T;
 enum HashStatus {
 	HASH_OK = 0,
 	HASH_FULL_MAP,
+	HASH_FAILED,
 };
 
 T *Hashmap_create (Arena *arena, uint64_t length);
-enum HashStatus Hashmap_set(T *map, char const *key, void *in);
-void* Hashmap_get(T *map, char const* key);
+enum HashStatus Hashmap_set (T *map, char const *key, void *in);
+void *Hashmap_get (T *map, char const *key);
+enum HashStatus Hashmap_pop (T *map, char const *key);
+
 #ifdef __cplusplus
 }
 #endif

@@ -6,6 +6,7 @@ let
 		lldb 
 		rr 
 		clang-tools 
+		pre-commit 
 	];
 	buildTools = with pkgs; [
 		cmake
