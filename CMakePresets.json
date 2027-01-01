@@ -1,44 +1,7 @@
 {
 	"version": 6,
-	"include": [],
+	"include": ["cmake/presets/base.json"],
 	"configurePresets": [
-		{
-			"name": "ninja",
-			"hidden": true,
-			"generator": "Ninja",
-			"binaryDir": "${sourceDir}/build/${presetName}"
-		},
-		{
-			"name": "gnu",
-			"hidden": true,
-			"toolchainFile": "${sourceDir}/cmake/gnu.toolchain.cmake"
-		},
-		{
-			"name": "clang",
-			"hidden": true,
-			"toolchainFile": "${sourceDir}/cmake/clang.toolchain.cmake"
-		},
-		{
-			"name": "debug",
-			"hidden": true,
-			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Debug"
-			}
-		},
-		{
-			"name": "release",
-			"hidden": true,
-			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Release"
-			}
-		},
-		{
-			"name": "rel-debug",
-			"hidden": true,
-			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "RelWithDebInfo"
-			}
-		},
 		{
 			"name": "ci-linux-debug",
 			"inherits": [
