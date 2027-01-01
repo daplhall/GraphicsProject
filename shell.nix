@@ -1,6 +1,6 @@
 let
-        nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-26.11";
-        pkgs = import nixpkgs { config = {}; overlays = []; };
+	nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-26.11";
+	pkgs = import nixpkgs { config = {}; overlays = []; };
 	tools = with pkgs; [ 
 		gdb 
 		lldb 
@@ -18,8 +18,8 @@ let
 	];
 in
 pkgs.mkShell {
-        packages = tools ++ buildTools;
-        shellHook = ''
-                echo Welcome to C
-        '';
+	packages = tools ++ buildTools;
+	shellHook = ''
+		echo Welcome to C
+	'';
 }
