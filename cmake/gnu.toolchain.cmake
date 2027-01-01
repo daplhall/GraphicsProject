@@ -43,7 +43,7 @@ set(RASTER_LCFLAGS
     ${RASTER_SANITIZER_FLAGS}
 )
 
-option(ENABLE_LINTING_INCLUDES "Add extra include paths for linting" ON)
+option(ENABLE_LINTING_INCLUDES "Add extra include paths for linting" OFF)
 
 if(ENABLE_LINTING_INCLUDES)
     include_directories(

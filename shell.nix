@@ -1,14 +1,23 @@
 let
         nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-26.11";
         pkgs = import nixpkgs { config = {}; overlays = []; };
-in
-pkgs.mkShell {
-        packages = with pkgs; [
-		gdb
-		lldb
+	tools = with pkgs; [ 
+		gdb 
+		lldb 
+		rr 
+		clang-tools 
+	];
+	buildTools = with pkgs; [
 		cmake
 		sdl3
-        ];
+		gtest
+		gbenchmark
+		ninja
+		clang
+	];
+in
+pkgs.mkShell {
+        packages = tools ++ buildTools;
         shellHook = ''
                 echo Welcome to C
         '';
