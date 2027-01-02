@@ -6,13 +6,21 @@ It is also used to learn a lot of new design practices, and in general writing a
 It will likely also pivot into a computer simulation project before the graphics stuff.
 
 # Table of Contents
-1. [State of project](#state-of-project)
-2. [Goals](#goals)
-3. [Getting started](#getting-started)
-4. [Development](#development)
+1. [Getting started](#getting-started)
+2. [State of project](#state-of-project)
+3. [Goals](#goals)
+4. [Getting started](#getting-started)
+5. [Development](#development)
     - [Learning Resources](#learning-resources)
     - [Script Ideas](#ideas-for-helper-programs)
     - [Helper scripts](#helper-scripts)
+
+# Getting started
+1. Install `gtest`, `gbenchmark`, `clang` and `SDL3`
+    (Alterntively if you have nix write nix-shell)
+2. run `cmake --workflow --preset linux-release`
+
+You have now compiled the program
 
 # State of project
 currently i am building the framework/tools for the project:
