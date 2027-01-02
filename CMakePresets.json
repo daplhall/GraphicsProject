@@ -1,69 +1,7 @@
 {
 	"version": 6,
-	"include": ["cmake/presets/base.json"],
-	"configurePresets": [
-		{
-			"name": "ci-linux-debug",
-			"inherits": [
-				"ninja",
-				"clang",
-				"debug"
-			]
-		},
-		{
-			"name": "ci-linux-release",
-			"inherits": [
-				"ninja",
-				"clang",
-				"release"
-			]
-		},
-		{
-			"name": "ci-linux-relwithdeb",
-			"inherits": [
-				"ninja",
-				"clang",
-				"rel-debug"
-			]
-		}
-	],
-	"buildPresets": [
-		{
-			"name": "linux-release",
-			"configurePreset": "ci-linux-release"
-		},
-		{
-			"name": "linux-debug",
-			"configurePreset": "ci-linux-debug"
-		},
-		{
-			"name": "linux-relwithdeb",
-			"configurePreset": "ci-linux-relwithdeb"
-		}
-	],
-	"testPresets": [
-		{
-			"name": "linux-release",
-			"configurePreset": "ci-linux-release"
-		},
-		{
-			"name": "linux-debug",
-			"configurePreset": "ci-linux-debug"
-		},
-		{
-			"name": "linux-relwithdeb",
-			"configurePreset": "ci-linux-relwithdeb"
-		}
-	],
+	"include": ["cmake/presets/linux.json"],
 	"workflowPresets": [
-		{
-			"name": "linux-debug",
-			"steps": [
-				{ "type": "configure", "name": "ci-linux-debug" },
-				{ "type": "build", "name": "linux-debug" },
-				{ "type": "test", "name": "linux-debug" }
-			]
-		},
 		{
 			"name": "linux-release",
 			"steps": [

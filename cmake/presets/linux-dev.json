@@ -1,0 +1,42 @@
+{
+	"version": 6,
+	"include": ["base.json", "linux.json"],
+	"configurePresets": [
+		{
+			"name": "ci-linux-debug",
+			"inherits": [
+				"ninja",
+				"clang",
+				"debug"
+			]
+		},
+		{
+			"name": "ci-linux-relwithdeb",
+			"inherits": [
+				"ninja",
+				"clang",
+				"rel-debug"
+			]
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "linux-debug",
+			"configurePreset": "ci-linux-debug"
+		},
+		{
+			"name": "linux-relwithdeb",
+			"configurePreset": "ci-linux-relwithdeb"
+		}
+	],
+	"testPresets": [
+		{
+			"name": "linux-debug",
+			"configurePreset": "ci-linux-debug"
+		},
+		{
+			"name": "linux-relwithdeb",
+			"configurePreset": "ci-linux-relwithdeb"
+		}
+	]
+}

@@ -1,0 +1,25 @@
+{
+	"version": 6,
+	"include": ["base.json"],
+	"configurePresets": [
+		{
+			"name": "ci-linux-release",
+			"inherits": [
+				"ninja",
+				"clang",
+				"release"
+			]
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "linux-release",
+			"configurePreset": "ci-linux-release"
+		}	],
+	"testPresets": [
+		{
+			"name": "linux-release",
+			"configurePreset": "ci-linux-release"
+		}
+	]
+}
